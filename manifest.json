@@ -11,7 +11,7 @@
         { "key": "market_name", "type": "subtitle" },
         { "key": "vehicleSubTypeDesc", "type": "subtitle" },
         { "key": "rarity", "type": "badge", "label": "Редкость" },
-        { "key": "piStock", "type": "badge", "label": "PI" },
+        { "key": "piStock", "type": "badge", "label": "Класс" },
         { "key": "cost", "label": "Цена", "type": "stat", "unit": "₽" },
         { "key": "speed", "label": "Скорость", "type": "stat", "unit": "км/ч" },
         { "key": "acceleration", "label": "Разгон", "type": "stat", "unit": "с" },
