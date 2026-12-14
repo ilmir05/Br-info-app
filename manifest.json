@@ -1,0 +1,35 @@
+{
+  "tabs": [
+    {
+      "id": "transport",
+      "title": "Транспорт",
+      "dataUrl": "https://cdn.jsdelivr.net/gh/ilmiro5/Br-info-app@main/cars.json",
+      "fields": [
+        { "key": "imageName", "type": "image" },
+        { "key": "name", "type": "title" },
+        { "key": "market_name", "type": "subtitle" },
+        { "key": "vehicleSubTypeDesc", "type": "subtitle" },
+        { "key": "rarity", "type": "badge", "label": "Редкость" },
+        { "key": "piStock", "type": "badge", "label": "PI" },
+        { "key": "cost", "label": "Цена", "type": "stat", "unit": "₽" },
+        { "key": "speed", "label": "Скорость", "type": "stat", "unit": "км/ч" },
+        { "key": "acceleration", "label": "Разгон", "type": "stat", "unit": "с" },
+        { "key": "driveType", "label": "Привод", "type": "stat" },
+        { "key": "seats", "label": "Мест", "type": "stat" },
+        { "key": "weight", "label": "Вес", "type": "stat", "unit": "кг" }
+      ]
+    },
+    {
+      "id": "skins",
+      "title": "Скины",
+      "dataUrl": "https://cdn.jsdelivr.net/gh/ilmiro5/Br-info-app@main/skins.json",
+      "fields": [
+        { "key": "name", "type": "title" },
+        { "key": "description", "type": "subtitle" },
+        { "key": "rarity", "type": "badge", "label": "Редкость" },
+        { "key": "cost", "label": "Цена", "type": "stat", "unit": "₽" },
+        { "key": "tradeMaxPrice", "label": "Макс. цена", "type": "stat", "unit": "₽" }
+      ]
+    }
+  ]
+}
