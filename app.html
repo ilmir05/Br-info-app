@@ -5,11 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a5fc8">
 <title>Black Russia — Характеристики</title>
+<script>
+(function () {
+  const map = {
+    blue: "#1a5fc8",
+    dark: "#141923",
+    purple: "#5a32a3",
+    green: "#146c43",
+    red: "#b3261e",
+    teal: "#0e7490",
+    orange: "#b85c00",
+    pink: "#a61e66",
+    newyear: "#0f2f4f"
+  };
+  let k = "blue";
+  try { k = localStorage.getItem("br_theme_v1") || "blue"; } catch (e) {}
+  const base = map[k] || map.blue;
+  const h = base.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  const dr = Math.round(r * 0.78);
+  const dg = Math.round(g * 0.78);
+  const db = Math.round(b * 0.78);
+  const root = document.documentElement;
+  root.style.setProperty("--bg-color", base);
+  root.style.setProperty("--sheet-top", "rgba(" + r + "," + g + "," + b + ",0.98)");
+  root.style.setProperty("--sheet-bottom", "rgba(" + dr + "," + dg + "," + db + ",0.99)");
+  root.style.setProperty("--sheet-fallback", "rgba(" + dr + "," + dg + "," + db + ",0.95)");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", base);
+})();
+</script>
 <style>
+  :root {
+    --bg-color: #1a5fc8;
+    --sheet-top: rgba(26,95,200,0.98);
+    --sheet-bottom: rgba(18,72,158,0.99);
+    --sheet-fallback: rgba(20,78,168,0.95);
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
   body {
-    background: #1a5fc8;
+    background: var(--bg-color);
     color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
     letter-spacing: -0.01em;
@@ -17,7 +55,113 @@
              env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 
-  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #1a5fc8; }
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--bg-color); }
+
+  /* --- Новогодние декорации --- */
+  .xmas-garland {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 28px;
+    z-index: 0;
+    pointer-events: none;
+    padding-top: env(safe-area-inset-top);
+    justify-content: space-around;
+    align-items: flex-start;
+  }
+  body.theme-newyear .xmas-garland { display: flex; }
+  .xmas-garland .bulb {
+    width: 10px; height: 14px;
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 8px 2px currentColor;
+    animation: bulbBlink 1.6s infinite;
+  }
+  @keyframes bulbBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .xmas-tree {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: 110px;
+    height: 160px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    transform-origin: bottom center;
+    animation: treeSway 4s ease-in-out infinite alternate;
+  }
+  body.theme-newyear .xmas-tree { display: block; }
+  .xmas-tree.left { left: 4px; }
+  .xmas-tree.right { right: 4px; }
+  @keyframes treeSway {
+    from { transform: rotate(-2deg); }
+    to   { transform: rotate(2deg); }
+  }
+
+  .snow-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  body.theme-newyear .snow-layer { display: block; }
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.85;
+    will-change: transform;
+    animation: snowFall linear infinite;
+  }
+  @keyframes snowFall {
+    from { transform: translateY(-10px) translateX(0); }
+    to   { transform: translateY(110vh) translateX(var(--drift, 20px)); }
+  }
+
+  /* Снег на кнопках и карточках */
+  body.theme-newyear .tab-btn,
+  body.theme-newyear .refresh-btn,
+  body.theme-newyear .ios-btn,
+  body.theme-newyear .sort-btn,
+  body.theme-newyear .search-input {
+    position: relative;
+  }
+  body.theme-newyear .tab-btn::after,
+  body.theme-newyear .refresh-btn::after,
+  body.theme-newyear .ios-btn::after,
+  body.theme-newyear .sort-btn::after,
+  body.theme-newyear .search-input::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 18%;
+    right: 18%;
+    height: 7px;
+    background: #fff;
+    border-radius: 50% 50% 40% 40% / 100% 100% 30% 30%;
+    opacity: 0.95;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+    pointer-events: none;
+  }
+  body.theme-newyear .card::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 14px;
+    right: 14px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50% 50% 40% 40% / 100% 100% 30% 30%;
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+    pointer-events: none;
+  }
 
   .app {
     position: relative; z-index: 1;
@@ -36,6 +180,9 @@
     letter-spacing: -0.03em;
     background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .top-actions {
+    display: flex; align-items: center; gap: 8px;
   }
   .refresh-btn {
     width: 40px; height: 40px; border-radius: 999px;
@@ -164,7 +311,6 @@
   }
   .content::-webkit-scrollbar { display: none; }
 
-  /* --- Направленная анимация смены вкладок --- */
   .content.slide-right {
     animation: slideFromRight .26s cubic-bezier(.22, 1, .36, 1);
   }
@@ -286,7 +432,7 @@
 
   .sheet {
     width: 100%; max-height: 88vh;
-    background: linear-gradient(180deg, rgba(26,95,200,0.98), rgba(18,72,158,0.99));
+    background: linear-gradient(180deg, var(--sheet-top), var(--sheet-bottom));
     border-radius: 28px 28px 0 0;
     border-top: 0.5px solid rgba(255,255,255,0.35);
     padding: 10px 20px 24px;
@@ -330,7 +476,41 @@
   .detail-label { color: rgba(255,255,255,0.8); }
   .detail-value { font-weight: 600; text-align: right; }
 
-  /* --- Мини-карточки и поля диапазона --- */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .theme-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 0.5px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+    font: 600 14px/1.2 -apple-system, system-ui, sans-serif;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .theme-item:active { transform: scale(0.97); }
+  .theme-item.selected {
+    background: rgba(255,255,255,0.30);
+    border-color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .theme-swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.85);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .theme-name { flex: 1; }
+  .theme-check { font-size: 15px; opacity: 0; }
+  .theme-item.selected .theme-check { opacity: 1; }
+
   .chip-grid {
     display: flex;
     flex-wrap: wrap;
@@ -419,7 +599,7 @@
 
   @supports not (backdrop-filter: blur(1px)) {
     .tab-btn, .refresh-btn, .sheet, .search-input, .sort-btn {
-      background: rgba(20, 78, 168, 0.95);
+      background: var(--sheet-fallback);
     }
   }
 </style>
@@ -427,12 +607,51 @@
 <body>
   <div class="bg"></div>
 
+  <div class="xmas-garland" id="xmasGarland"></div>
+
+  <div class="xmas-tree left">
+    <svg viewBox="0 0 100 140" width="100%" height="100%">
+      <polygon points="50,8 22,48 78,48" fill="#1e8e3e"/>
+      <polygon points="50,28 16,78 84,78" fill="#22a34a"/>
+      <polygon points="50,52 10,112 90,112" fill="#28b856"/>
+      <rect x="42" y="112" width="16" height="24" fill="#7a4a22"/>
+      <circle cx="50" cy="10" r="5" fill="#ffd700"/>
+      <circle cx="35" cy="60" r="3" fill="#ff3b30"/>
+      <circle cx="65" cy="60" r="3" fill="#ffcc00"/>
+      <circle cx="28" cy="95" r="3" fill="#0a84ff"/>
+      <circle cx="72" cy="95" r="3" fill="#bf5af2"/>
+      <circle cx="50" cy="80" r="3" fill="#ff9500"/>
+    </svg>
+  </div>
+  <div class="xmas-tree right">
+    <svg viewBox="0 0 100 140" width="100%" height="100%">
+      <polygon points="50,8 22,48 78,48" fill="#1e8e3e"/>
+      <polygon points="50,28 16,78 84,78" fill="#22a34a"/>
+      <polygon points="50,52 10,112 90,112" fill="#28b856"/>
+      <rect x="42" y="112" width="16" height="24" fill="#7a4a22"/>
+      <circle cx="50" cy="10" r="5" fill="#ffd700"/>
+      <circle cx="35" cy="60" r="3" fill="#ff3b30"/>
+      <circle cx="65" cy="60" r="3" fill="#ffcc00"/>
+      <circle cx="28" cy="95" r="3" fill="#0a84ff"/>
+      <circle cx="72" cy="95" r="3" fill="#bf5af2"/>
+      <circle cx="50" cy="80" r="3" fill="#ff9500"/>
+    </svg>
+  </div>
+
   <div class="app">
     <div class="top-bar">
       <h1 class="app-title" id="appTitle">Black Russia</h1>
-      <button class="refresh-btn" id="refreshBtn" title="Обновить данные">
-        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-      </button>
+      <div class="top-actions">
+        <button class="refresh-btn" id="refreshBtn" title="Обновить данные">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="refresh-btn" id="settingsBtn" title="Настройки">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="offline-banner" id="offlineBanner">Офлайн-режим: показаны сохранённые данные</div>
     <div class="tabs-bar" id="tabsBar"></div>
@@ -448,6 +667,8 @@
     </div>
   </div>
 
+  <div class="snow-layer" id="snowLayer"></div>
+
 <script>
 /* ======================= НАСТРОЙКА ======================= */
 const REPO_RAW = "https://raw.githubusercontent.com/ilmir05/Br-info-app/main/";
@@ -455,6 +676,7 @@ const MANIFEST_URL = REPO_RAW + "manifest.json";
 const IMAGE_BASE_URL = REPO_RAW + "images/";
 const STORAGE_MANIFEST_KEY = "br_manifest_v1";
 const STORAGE_TAB_PREFIX = "br_tab_v1_";
+const THEME_STORAGE_KEY = "br_theme_v1";
 /* ======================================================== */
 
 const tabsBar = document.getElementById("tabsBar");
@@ -464,7 +686,10 @@ const searchInput = document.getElementById("searchInput");
 const sortBtn = document.getElementById("sortBtn");
 const sortLabel = document.getElementById("sortLabel");
 const refreshBtn = document.getElementById("refreshBtn");
+const settingsBtn = document.getElementById("settingsBtn");
 const offlineBanner = document.getElementById("offlineBanner");
+const snowLayer = document.getElementById("snowLayer");
+const xmasGarland = document.getElementById("xmasGarland");
 
 let manifest = null;
 let activeTab = null;
@@ -474,7 +699,109 @@ const PAGE_SIZE = 15;
 const cache = {};
 const filterState = {};
 
-/* --- Безопасное локальное хранилище для офлайн-режима --- */
+/* --- Темы --- */
+const THEMES = {
+  blue:    { name: "Синий",         base: "#1a5fc8" },
+  dark:    { name: "Тёмный",        base: "#141923" },
+  purple:  { name: "Фиолетовый",    base: "#5a32a3" },
+  green:   { name: "Зелёный",       base: "#146c43" },
+  red:     { name: "Красный",       base: "#b3261e" },
+  teal:    { name: "Бирюзовый",     base: "#0e7490" },
+  orange:  { name: "Оранжевый",     base: "#b85c00" },
+  pink:    { name: "Розовый",       base: "#a61e66" },
+  newyear: { name: "Новогодняя 🎄", base: "#0f2f4f" }
+};
+
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return {
+    r: parseInt(h.substring(0, 2), 16),
+    g: parseInt(h.substring(2, 4), 16),
+    b: parseInt(h.substring(4, 6), 16)
+  };
+}
+
+function loadSavedThemeKey() {
+  try {
+    const k = localStorage.getItem(THEME_STORAGE_KEY);
+    return (k && THEMES[k]) ? k : "blue";
+  } catch (e) {
+    return "blue";
+  }
+}
+
+function saveThemeKey(key) {
+  try { localStorage.setItem(THEME_STORAGE_KEY, key); } catch (e) {}
+}
+
+function initSnow() {
+  if (!snowLayer) return;
+  snowLayer.innerHTML = "";
+  const count = 60;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("div");
+    s.className = "snowflake";
+    const size = Math.random() * 5 + 3;
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+    const dur = 6 + Math.random() * 8;
+    s.style.animationDuration = dur + "s";
+    s.style.animationDelay = (-Math.random() * dur) + "s";
+    s.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+    snowLayer.appendChild(s);
+  }
+}
+
+function clearSnow() {
+  if (snowLayer) snowLayer.innerHTML = "";
+}
+
+let garlandInited = false;
+function initGarland() {
+  if (!xmasGarland || garlandInited) return;
+  const colors = ["#ff3b30","#ffcc00","#34c759","#0a84ff","#bf5af2","#ff9500"];
+  const count = 22;
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement("div");
+    b.className = "bulb";
+    const c = colors[i % colors.length];
+    b.style.background = c;
+    b.style.color = c;
+    b.style.animationDelay = (Math.random() * 1.6) + "s";
+    xmasGarland.appendChild(b);
+  }
+  garlandInited = true;
+}
+
+function applyTheme(key) {
+  const t = THEMES[key] || THEMES.blue;
+  const rgb = hexToRgb(t.base);
+  const dr = Math.round(rgb.r * 0.78);
+  const dg = Math.round(rgb.g * 0.78);
+  const db = Math.round(rgb.b * 0.78);
+
+  const root = document.documentElement;
+  root.style.setProperty("--bg-color", t.base);
+  root.style.setProperty("--sheet-top", "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + ",0.98)");
+  root.style.setProperty("--sheet-bottom", "rgba(" + dr + "," + dg + "," + db + ",0.99)");
+  root.style.setProperty("--sheet-fallback", "rgba(" + dr + "," + dg + "," + db + ",0.95)");
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t.base);
+
+  const isXmas = key === "newyear";
+  document.body.classList.toggle("theme-newyear", isXmas);
+  if (isXmas) {
+    initSnow();
+    initGarland();
+  } else {
+    clearSnow();
+  }
+}
+
+/* --- Безопасное локальное хранилище --- */
 function storageSave(key, obj) {
   try {
     localStorage.setItem(key, JSON.stringify(obj));
@@ -822,7 +1149,6 @@ const FALLBACK_MANIFEST = {
   ]
 };
 
-/* --- Классы PI --- */
 const PI_CLASSES = {
   "N/A": { label: "Неопределён",     color: "#000000" },
   "D":   { label: "Начальный",       color: "#737373" },
@@ -857,14 +1183,10 @@ function stylePiBadge(el, val) {
 }
 
 function hexToRgba(hex, alpha) {
-  const h = hex.replace("#", "");
-  const r = parseInt(h.substring(0, 2), 16);
-  const g = parseInt(h.substring(2, 4), 16);
-  const b = parseInt(h.substring(4, 6), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
+  const rgb = hexToRgb(hex);
+  return `rgba(${rgb.r},${rgb.g},${rgb.b},${alpha})`;
 }
 
-/* --- Топливо --- */
 function formatFuel(val) {
   if (val === undefined || val === null || val === "") return "";
   const label = FUEL_MAP[val] !== undefined ? FUEL_MAP[val] : String(val);
@@ -935,7 +1257,6 @@ async function loadManifest(force = false) {
   }
 }
 
-/* --- Тихая предзагрузка всех вкладок для офлайн-работы --- */
 async function prefetchOtherTabs(currentId) {
   if (!manifest || !manifest.tabs) return;
   for (const t of manifest.tabs) {
@@ -1008,14 +1329,12 @@ async function selectTab(id, force = false) {
   searchWrap.style.display = "flex";
   updateSortBtn(id);
 
-  /* 1. Есть в памяти — рисуем мгновенно */
   if (!force && cache[id]) {
     applyFilterAndRender(tab, cache[id]);
     animateTabContent(dir);
     return;
   }
 
-  /* 2. Есть в localStorage — рисуем мгновенно, сеть проверяем в фоне */
   if (!force) {
     const saved = storageLoad(STORAGE_TAB_PREFIX + id);
     if (saved && saved.length) {
@@ -1027,7 +1346,6 @@ async function selectTab(id, force = false) {
     }
   }
 
-  /* 3. Кэша ещё нет (первый запуск) — грузим из сети */
   contentEl.innerHTML = '<div class="state"><div class="spinner"></div>Загрузка…</div>';
 
   try {
@@ -1046,7 +1364,6 @@ async function selectTab(id, force = false) {
   }
 }
 
-/* --- Автоматическое обновление при восстановлении интернета --- */
 window.addEventListener("online", async () => {
   setOfflineMode(false);
   Object.keys(cache).forEach(k => delete cache[k]);
@@ -1064,7 +1381,6 @@ window.addEventListener("offline", () => {
   setOfflineMode(true);
 });
 
-/* --- Общий обработчик свайпа вниз для любой шторки --- */
 function attachSheetSwipe(sheet, overlay, closeSheet) {
   let startY = 0, startTime = 0, currentY = 0, dragging = false;
 
@@ -1102,7 +1418,6 @@ function attachSheetSwipe(sheet, overlay, closeSheet) {
   });
 }
 
-/* --- Свайп для переключения вкладок --- */
 (function setupTabSwipe() {
   let startX = 0, startY = 0, startTime = 0, dx = 0, lock = null;
 
@@ -1169,6 +1484,71 @@ sortBtn.addEventListener("click", () => {
   const tab = manifest.tabs.find(t => t.id === activeTab);
   if (tab) openFilterSheet(tab);
 });
+
+settingsBtn.addEventListener("click", openSettingsSheet);
+
+function openSettingsSheet() {
+  const overlay = document.createElement("div");
+  overlay.className = "overlay";
+
+  const sheet = document.createElement("div");
+  sheet.className = "sheet";
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title">Настройки</h2>
+    <p class="sheet-sub">Оформление приложения</p>
+    <div class="sheet-body"></div>
+    <button class="ios-btn sheet-close">Готово</button>
+  `;
+
+  const body = sheet.querySelector(".sheet-body");
+  const h = document.createElement("div");
+  h.className = "group-title";
+  h.textContent = "Цветовая тема";
+  body.appendChild(h);
+
+  const grid = document.createElement("div");
+  grid.className = "theme-grid";
+  body.appendChild(grid);
+
+  const currentKey = loadSavedThemeKey();
+
+  Object.keys(THEMES).forEach(key => {
+    const t = THEMES[key];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-item" + (key === currentKey ? " selected" : "");
+    btn.dataset.theme = key;
+    btn.innerHTML = `
+      <span class="theme-swatch" style="background:${t.base}"></span>
+      <span class="theme-name">${t.name}</span>
+      <span class="theme-check">✓</span>
+    `;
+    btn.addEventListener("click", () => {
+      applyTheme(key);
+      saveThemeKey(key);
+      grid.querySelectorAll(".theme-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.theme === key);
+      });
+    });
+    grid.appendChild(btn);
+  });
+
+  const closeSheet = () => {
+    sheet.style.transition = "transform .24s cubic-bezier(.4,0,.2,1)";
+    sheet.style.transform = "translateY(100%)";
+    overlay.style.transition = "opacity .2s ease";
+    overlay.style.opacity = "0";
+    setTimeout(() => overlay.remove(), 240);
+  };
+
+  sheet.querySelector(".sheet-close").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeSheet(); });
+
+  overlay.appendChild(sheet);
+  document.body.appendChild(overlay);
+  attachSheetSwipe(sheet, overlay, closeSheet);
+}
 
 function collectUnique(list, getter) {
   const set = new Set();
@@ -1274,7 +1654,6 @@ function openFilterSheet(tab) {
   function renderSheetContent() {
     body.innerHTML = "";
 
-    /* 1. Сортировка */
     const sortTitle = document.createElement("div");
     sortTitle.className = "group-title";
     sortTitle.textContent = "Сортировка";
@@ -1321,7 +1700,6 @@ function openFilterSheet(tab) {
       body.appendChild(dirRow);
     }
 
-    /* 2. Цена (От / До / Точно + Меньше 0 ₽ / Больше 0 ₽ + пресеты) */
     addTripleInputs("Цена (₽)", "minCost", "maxCost", "exactCost", "От (₽)", "До (₽)", "Точно (₽)");
 
     const presetGrid = document.createElement("div");
@@ -1363,7 +1741,6 @@ function openFilterSheet(tab) {
     });
     body.appendChild(presetGrid);
 
-    /* Хелпер для мульти-выбора мини-карточек */
     function addMultiSection(title, filterKey, options) {
       if (!options.length) return;
       const h = document.createElement("div");
@@ -1395,7 +1772,6 @@ function openFilterSheet(tab) {
       body.appendChild(grid);
     }
 
-    /* 3. Фильтры для Транспорта */
     if (tab.id === "transport") {
       addTripleInputs("Скорость (км/ч)", "minSpeed", "maxSpeed", "exactSpeed", "От", "До", "Точно");
       addTripleInputs("Вместимость багажника (кг)", "minWeight", "maxWeight", "exactWeight", "От", "До", "Точно");
@@ -1418,7 +1794,6 @@ function openFilterSheet(tab) {
       addMultiSection("Мест", "seats", seats.map(s => ({ val: s, label: s })));
     }
 
-    /* 4. Фильтры для Скинов */
     if (tab.id === "skins") {
       addMultiSection("Пол", "gender", [
         { val: "0", label: "Мужской" },
@@ -1426,7 +1801,6 @@ function openFilterSheet(tab) {
       ]);
     }
 
-    /* 5. Редкость (общая) */
     const rarities = collectUnique(list, it => it.rarity).sort((a, b) => Number(a) - Number(b));
     if (rarities.length) {
       addMultiSection("Редкость", "rarity", rarities.map(r => ({ val: r, label: "★ " + r })));
@@ -1768,6 +2142,8 @@ refreshBtn.addEventListener("click", async () => {
 });
 
 async function init() {
+  applyTheme(loadSavedThemeKey());
+
   const savedManifest = storageLoad(STORAGE_MANIFEST_KEY);
   if (savedManifest && Array.isArray(savedManifest.tabs) && savedManifest.tabs.length) {
     manifest = prepareManifest(savedManifest);
@@ -1800,4 +2176,4 @@ async function init() {
 init();
 </script>
 </body>
-</html>
+   </html>
