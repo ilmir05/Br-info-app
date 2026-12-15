@@ -17,7 +17,7 @@
         { "key": "acceleration", "label": "Разгон", "type": "stat", "unit": "с" },
         { "key": "driveType", "label": "Привод", "type": "stat" },
         { "key": "seats", "label": "Мест", "type": "stat" },
-        { "key": "weight", "label": "Вес", "type": "stat", "unit": "кг" }
+        { "key": "weight", "label": "Вместимость багажника", "type": "stat", "unit": "кг" }
       ]
     },
     {
