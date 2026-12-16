@@ -672,6 +672,8 @@
 <script>
 /* ======================= НАСТРОЙКА ======================= */
 const REPO_RAW = "https://raw.githubusercontent.com/ilmir05/Br-info-app/main/";
+const APP_HTML_URL = REPO_RAW + "app.html";
+const APP_HTML_CACHE_KEY = "br_remote_app_html_v1";
 const MANIFEST_URL = REPO_RAW + "manifest.json";
 const IMAGE_BASE_URL = REPO_RAW + "images/";
 const STORAGE_MANIFEST_KEY = "br_manifest_v1";
@@ -2129,6 +2131,29 @@ function getDefaultDetails(tab, item) {
 
 refreshBtn.addEventListener("click", async () => {
   refreshBtn.classList.add("spinning");
+
+  /* Проверяем, не обновился ли сам app.html на GitHub */
+  try {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    const res = await fetch(APP_HTML_URL + "?t=" + Date.now(), {
+      cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (res.ok) {
+      const html = await res.text();
+      if (html && html.length > 500) {
+        const prev = localStorage.getItem(APP_HTML_CACHE_KEY);
+        localStorage.setItem(APP_HTML_CACHE_KEY, html);
+        if (prev && prev !== html) {
+          location.reload();
+          return;
+        }
+      }
+    }
+  } catch (e) {}
+
   Object.keys(cache).forEach(k => delete cache[k]);
   manifest = await loadManifest(true);
   if (manifest.tabs && manifest.tabs.length) {
@@ -2176,4 +2201,4 @@ async function init() {
 init();
 </script>
 </body>
-   </html>
+</html>
