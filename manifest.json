@@ -2,6 +2,13 @@
   "version": 1,
   "tabs": [
     {
+      "id": "ai",
+      "title": "ИИ",
+      "handler": "empty",
+      "dataUrl": "",
+      "fields": []
+    },
+    {
       "id": "transport",
       "title": "Транспорт",
       "dataUrl": "https://raw.githubusercontent.com/ilmir05/Br-info-app/main/cars.json",
